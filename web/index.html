@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Signal · Damage-Control Planner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="10" cy="30" r="3.2" fill="currentColor"/>
+      <path d="M10 20a10 10 0 0 1 10 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M10 12a18 18 0 0 1 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>
+      <path d="M10 4a26 26 0 0 1 26 26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3 6" opacity=".4"/>
+    </svg>
+    <div>
+      <h1>THE LAST SIGNAL</h1>
+      <p>Damage-control route planner · autonomous repair drone</p>
+    </div>
+  </div>
+  <div class="mission">
+    <div class="chip"><span class="k">VESSEL</span><span class="v" id="vesselName">—</span></div>
+    <div class="chip"><span class="k">OBJECTIVE</span><span class="v">Fetch core <i class="arrow">→</i> restart engine</span></div>
+  </div>
+  <div class="top-right">
+    <div class="pill" id="statusPill">READY</div>
+    <div class="chip"><span class="k">EVENT</span><span class="v mono" id="eventCounter">— / —</span></div>
+    <button class="btn ghost" id="btnCompare" title="C">Compare all four</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="stage">
+    <div class="stage-head">
+      <div class="seg" id="scenarioSeg" role="tablist" aria-label="Scenario"></div>
+      <div class="stage-tools">
+        <label class="toggle"><input type="checkbox" id="lyOverlay" checked><span>Search overlay</span></label>
+        <label class="toggle"><input type="checkbox" id="lyLabels" checked><span>Names</span></label>
+        <button class="btn" id="btnDamage" title="D"><span class="dot"></span>Damage control</button>
+        <button class="btn ghost" id="btnRestore" title="Restore the scenario's original damage">Restore</button>
+      </div>
+    </div>
+    <div class="canvas-wrap" id="stageWrap">
+      <canvas id="ship"></canvas>
+      <div class="hud tl" id="phaseHud"></div>
+      <div class="hud tr legend" id="legend">
+        <div><i class="sw cur"></i>Expanding now</div>
+        <div><i class="sw fr"></i>Frontier / active path</div>
+        <div><i class="sw ex"></i>Expanded</div>
+        <div><i class="sw pa"></i>Route found</div>
+        <div><i class="sw sl"></i>Sealed hatch</div>
+        <div class="note"><b>●</b> top: empty-handed · bottom: core carried</div>
+      </div>
+      <div class="notice" id="notice" hidden></div>
+      <div class="tooltip" id="tooltip" hidden></div>
+    </div>
+    <div class="lower">
+      <div class="panel tree-panel">
+        <div class="panel-h"><span>SEARCH TREE</span><span class="sub" id="treeSub">expansions by depth</span></div>
+        <div class="tree-wrap"><canvas id="tree"></canvas></div>
+      </div>
+      <div class="panel front-panel">
+        <div class="panel-h"><span id="frontTitle">FRONTIER</span><span class="sub" id="frontSub"></span></div>
+        <div class="front" id="front"></div>
+      </div>
+      <div class="panel log-panel">
+        <div class="panel-h"><span>EVENT LOG</span><span class="sub">every step, in the order the search made it</span></div>
+        <div class="log" id="log"></div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="dock">
+    <section class="sec">
+      <h2><b>01</b>Search algorithm</h2>
+      <div class="algos" id="algoTabs"></div>
+      <div class="algo-card" id="algoCard"></div>
+      <div class="hsel" id="heurRow" hidden>
+        <label for="heurSel">Heuristic h(n)</label>
+        <select id="heurSel"></select>
+        <p id="heurNote"></p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2><b>02</b>Transport</h2>
+      <div class="transport">
+        <button class="btn icon" id="btnReset" title="Reset (R)" aria-label="Reset">⟲</button>
+        <button class="btn icon" id="btnBack" title="Step back (←)" aria-label="Step back">◀︎</button>
+        <button class="btn primary" id="btnPlay" title="Play / pause (Space)">▶ Play</button>
+        <button class="btn icon" id="btnStep" title="Step (→)" aria-label="Step">▶︎|</button>
+        <button class="btn" id="btnFinish" title="Run to completion">Finish ⏭</button>
+      </div>
+      <input type="range" id="scrub" min="0" max="0" value="0" disabled aria-label="Timeline">
+      <div class="speed"><span>SPEED</span><input type="range" id="speed" min="0" max="4" step="1" value="2"><b id="speedLabel">Normal · 450 ms</b></div>
+    </section>
+
+    <section class="sec">
+      <h2><b>03</b>Telemetry</h2>
+      <div class="tiles" id="tiles"></div>
+      <div class="spark"><div class="spark-h"><span>FRONTIER SIZE</span><span id="sparkNote"></span></div><canvas id="spark"></canvas></div>
+    </section>
+
+    <section class="sec" id="missionSec">
+      <h2><b>04</b>Mission plan</h2>
+      <div id="plan" class="plan"><p class="muted">Run a search to produce a plan.</p></div>
+    </section>
+  </aside>
+</main>
+
+<div class="overlay" id="compare" hidden>
+  <div class="modal" role="dialog" aria-label="Comparison">
+    <div class="modal-h"><div><h3>Measured comparison</h3><p id="cmpSub"></p></div><button class="btn ghost" id="cmpClose">Close ✕</button></div>
+    <div id="cmpBody"><p class="muted">Running all four searches…</p></div>
+  </div>
+</div>
+
+<script src="js/palette.js"></script>
+<script src="js/stage.js"></script>
+<script src="js/tree.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

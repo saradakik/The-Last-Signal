@@ -1,0 +1,259 @@
+{
+ "key": "kestrel",
+ "title": "ISV Kestrel",
+ "ship": "ISV Kestrel \u00b7 long-range survey frigate",
+ "hull": "frigate",
+ "view": [
+  1000,
+  520
+ ],
+ "briefing": "Main engine offline. Spare fusion core is in the bow vault. Maintenance drone starts aft of midships.",
+ "compartments": [
+  {
+   "id": "VAULT",
+   "name": "Core Vault",
+   "x": 78,
+   "y": 262,
+   "kind": "vault"
+  },
+  {
+   "id": "BRDG",
+   "name": "Bridge",
+   "x": 150,
+   "y": 150,
+   "kind": "bridge"
+  },
+  {
+   "id": "OBSV",
+   "name": "Observation Dome",
+   "x": 265,
+   "y": 92,
+   "kind": "room"
+  },
+  {
+   "id": "CREW",
+   "name": "Crew Quarters",
+   "x": 205,
+   "y": 322,
+   "kind": "room"
+  },
+  {
+   "id": "GALY",
+   "name": "Galley",
+   "x": 315,
+   "y": 212,
+   "kind": "room"
+  },
+  {
+   "id": "MEDB",
+   "name": "Medical Bay",
+   "x": 300,
+   "y": 412,
+   "kind": "room"
+  },
+  {
+   "id": "HUB",
+   "name": "Central Hub",
+   "x": 430,
+   "y": 280,
+   "kind": "hub"
+  },
+  {
+   "id": "COMM",
+   "name": "Comms Relay",
+   "x": 445,
+   "y": 135,
+   "kind": "room"
+  },
+  {
+   "id": "MAINT",
+   "name": "Maintenance Bay",
+   "x": 490,
+   "y": 418,
+   "kind": "dock"
+  },
+  {
+   "id": "COOL",
+   "name": "Coolant Plant",
+   "x": 600,
+   "y": 340,
+   "kind": "room"
+  },
+  {
+   "id": "HYDR",
+   "name": "Hydroponics",
+   "x": 590,
+   "y": 200,
+   "kind": "room"
+  },
+  {
+   "id": "LAB",
+   "name": "Science Lab",
+   "x": 665,
+   "y": 96,
+   "kind": "lab"
+  },
+  {
+   "id": "CARG",
+   "name": "Cargo Hold",
+   "x": 710,
+   "y": 260,
+   "kind": "cargo"
+  },
+  {
+   "id": "FUEL",
+   "name": "Fuel Depot",
+   "x": 730,
+   "y": 410,
+   "kind": "room"
+  },
+  {
+   "id": "TRSS",
+   "name": "Truss Walkway",
+   "x": 812,
+   "y": 150,
+   "kind": "airlock"
+  },
+  {
+   "id": "GIMB",
+   "name": "Gimbal Deck",
+   "x": 835,
+   "y": 330,
+   "kind": "room"
+  },
+  {
+   "id": "ENGC",
+   "name": "Engine Control Room",
+   "x": 925,
+   "y": 240,
+   "kind": "engine"
+  }
+ ],
+ "hatches": [
+  [
+   "VAULT",
+   "BRDG"
+  ],
+  [
+   "VAULT",
+   "CREW"
+  ],
+  [
+   "BRDG",
+   "OBSV"
+  ],
+  [
+   "BRDG",
+   "GALY"
+  ],
+  [
+   "OBSV",
+   "COMM"
+  ],
+  [
+   "CREW",
+   "GALY"
+  ],
+  [
+   "CREW",
+   "MEDB"
+  ],
+  [
+   "GALY",
+   "HUB"
+  ],
+  [
+   "MEDB",
+   "MAINT"
+  ],
+  [
+   "MEDB",
+   "HUB"
+  ],
+  [
+   "HUB",
+   "COMM"
+  ],
+  [
+   "HUB",
+   "MAINT"
+  ],
+  [
+   "HUB",
+   "COOL"
+  ],
+  [
+   "COMM",
+   "HYDR"
+  ],
+  [
+   "MAINT",
+   "COOL"
+  ],
+  [
+   "MAINT",
+   "FUEL"
+  ],
+  [
+   "COOL",
+   "CARG"
+  ],
+  [
+   "COOL",
+   "FUEL"
+  ],
+  [
+   "HYDR",
+   "LAB"
+  ],
+  [
+   "HYDR",
+   "CARG"
+  ],
+  [
+   "LAB",
+   "TRSS"
+  ],
+  [
+   "CARG",
+   "TRSS"
+  ],
+  [
+   "CARG",
+   "GIMB"
+  ],
+  [
+   "FUEL",
+   "GIMB"
+  ],
+  [
+   "TRSS",
+   "ENGC"
+  ],
+  [
+   "GIMB",
+   "ENGC"
+  ]
+ ],
+ "sealed": [
+  [
+   "MAINT",
+   "MEDB"
+  ],
+  [
+   "HUB",
+   "COOL"
+  ],
+  [
+   "COOL",
+   "CARG"
+  ],
+  [
+   "FUEL",
+   "GIMB"
+  ]
+ ],
+ "start": "MAINT",
+ "core": "VAULT",
+ "engine": "ENGC"
+}

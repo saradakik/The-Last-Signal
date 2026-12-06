@@ -1,0 +1,305 @@
+{
+ "key": "ring",
+ "title": "Orbital Ring Habitat",
+ "ship": "Torus habitat \u00b7 Meridian Station",
+ "hull": "ring",
+ "view": [
+  1000,
+  520
+ ],
+ "briefing": "A ring habitat with spokes: many loops, so repeated states matter. The reactor of the propulsion pod needs the spare core.",
+ "compartments": [
+  {
+   "id": "R01",
+   "name": "Dock Ring A",
+   "x": 470,
+   "y": 62,
+   "kind": "airlock"
+  },
+  {
+   "id": "R02",
+   "name": "Habitat 1",
+   "x": 579,
+   "y": 77,
+   "kind": "room"
+  },
+  {
+   "id": "R03",
+   "name": "Habitat 2",
+   "x": 672,
+   "y": 121,
+   "kind": "room"
+  },
+  {
+   "id": "R04",
+   "name": "Mess Hall",
+   "x": 733,
+   "y": 185,
+   "kind": "room"
+  },
+  {
+   "id": "R05",
+   "name": "Core Vault",
+   "x": 755,
+   "y": 262,
+   "kind": "vault"
+  },
+  {
+   "id": "R06",
+   "name": "Observatory",
+   "x": 733,
+   "y": 339,
+   "kind": "room"
+  },
+  {
+   "id": "R07",
+   "name": "Reactor Torus",
+   "x": 672,
+   "y": 403,
+   "kind": "room"
+  },
+  {
+   "id": "R08",
+   "name": "Core Locker",
+   "x": 579,
+   "y": 447,
+   "kind": "room"
+  },
+  {
+   "id": "R09",
+   "name": "Hydro Lab",
+   "x": 470,
+   "y": 462,
+   "kind": "room"
+  },
+  {
+   "id": "R10",
+   "name": "Medbay",
+   "x": 361,
+   "y": 447,
+   "kind": "room"
+  },
+  {
+   "id": "R11",
+   "name": "Workshop",
+   "x": 268,
+   "y": 403,
+   "kind": "room"
+  },
+  {
+   "id": "R12",
+   "name": "Maintenance Bay",
+   "x": 207,
+   "y": 339,
+   "kind": "dock"
+  },
+  {
+   "id": "R13",
+   "name": "Storage 3",
+   "x": 185,
+   "y": 262,
+   "kind": "room"
+  },
+  {
+   "id": "R14",
+   "name": "Airlock West",
+   "x": 207,
+   "y": 185,
+   "kind": "room"
+  },
+  {
+   "id": "R15",
+   "name": "Docking Spine",
+   "x": 268,
+   "y": 121,
+   "kind": "room"
+  },
+  {
+   "id": "R16",
+   "name": "Survey Bay",
+   "x": 361,
+   "y": 77,
+   "kind": "room"
+  },
+  {
+   "id": "HUB",
+   "name": "Central Hub",
+   "x": 470,
+   "y": 262,
+   "kind": "hub"
+  },
+  {
+   "id": "SPK1",
+   "name": "Spoke Node N",
+   "x": 470,
+   "y": 167,
+   "kind": "room"
+  },
+  {
+   "id": "SPK2",
+   "name": "Spoke Node E",
+   "x": 610,
+   "y": 262,
+   "kind": "room"
+  },
+  {
+   "id": "SPK3",
+   "name": "Spoke Node S",
+   "x": 470,
+   "y": 357,
+   "kind": "room"
+  },
+  {
+   "id": "SPK4",
+   "name": "Spoke Node W",
+   "x": 330,
+   "y": 262,
+   "kind": "room"
+  },
+  {
+   "id": "PODA",
+   "name": "Propulsion Pod",
+   "x": 905,
+   "y": 190,
+   "kind": "room"
+  },
+  {
+   "id": "ENGC",
+   "name": "Engine Control Room",
+   "x": 925,
+   "y": 330,
+   "kind": "engine"
+  }
+ ],
+ "hatches": [
+  [
+   "R01",
+   "R02"
+  ],
+  [
+   "R02",
+   "R03"
+  ],
+  [
+   "R03",
+   "R04"
+  ],
+  [
+   "R04",
+   "R05"
+  ],
+  [
+   "R05",
+   "R06"
+  ],
+  [
+   "R06",
+   "R07"
+  ],
+  [
+   "R07",
+   "R08"
+  ],
+  [
+   "R08",
+   "R09"
+  ],
+  [
+   "R09",
+   "R10"
+  ],
+  [
+   "R10",
+   "R11"
+  ],
+  [
+   "R11",
+   "R12"
+  ],
+  [
+   "R12",
+   "R13"
+  ],
+  [
+   "R13",
+   "R14"
+  ],
+  [
+   "R14",
+   "R15"
+  ],
+  [
+   "R15",
+   "R16"
+  ],
+  [
+   "R16",
+   "R01"
+  ],
+  [
+   "HUB",
+   "SPK1"
+  ],
+  [
+   "HUB",
+   "SPK2"
+  ],
+  [
+   "HUB",
+   "SPK3"
+  ],
+  [
+   "HUB",
+   "SPK4"
+  ],
+  [
+   "SPK1",
+   "R01"
+  ],
+  [
+   "SPK2",
+   "R05"
+  ],
+  [
+   "SPK3",
+   "R09"
+  ],
+  [
+   "SPK4",
+   "R13"
+  ],
+  [
+   "R03",
+   "PODA"
+  ],
+  [
+   "PODA",
+   "ENGC"
+  ],
+  [
+   "R07",
+   "ENGC"
+  ]
+ ],
+ "sealed": [
+  [
+   "R03",
+   "R04"
+  ],
+  [
+   "R06",
+   "R07"
+  ],
+  [
+   "R13",
+   "R14"
+  ],
+  [
+   "HUB",
+   "SPK3"
+  ]
+ ],
+ "start": "R12",
+ "core": "R05",
+ "engine": "ENGC"
+}

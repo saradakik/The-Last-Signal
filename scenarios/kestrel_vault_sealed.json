@@ -1,0 +1,32 @@
+{
+ "base": "kestrel",
+ "key": "kestrel_vault_sealed",
+ "title": "ISV Kestrel \u00b7 vault sealed",
+ "briefing": "Both hatches of the core vault are sealed by a pressure lock-out. No plan exists; every algorithm must report that after exhausting the state space.",
+ "sealed": [
+  [
+   "MAINT",
+   "MEDB"
+  ],
+  [
+   "HUB",
+   "COOL"
+  ],
+  [
+   "COOL",
+   "CARG"
+  ],
+  [
+   "FUEL",
+   "GIMB"
+  ],
+  [
+   "VAULT",
+   "BRDG"
+  ],
+  [
+   "VAULT",
+   "CREW"
+  ]
+ ]
+}

@@ -1,0 +1,133 @@
+============================================================================
+ALGORITHM : BFS
+Vessel    : ISV Kestrel (17 compartments, 26 hatches, 4 sealed)
+Initial   : (MAINT,F)  drone in Maintenance Bay, core carried: False
+Goal      : drone in Engine Control Room (ENGC) AND core carried (T)
+Status    : SOLVED
+Route     : (MAINT,F) -> (HUB,F) -> (MEDB,F) -> (CREW,F) -> (VAULT,T) -> (BRDG,T) -> (OBSV,T) -> (COMM,T) -> (HYDR,T) -> (LAB,T) -> (TRSS,T) -> (ENGC,T)
+Hatches   : HUB, MEDB, CREW, VAULT, BRDG, OBSV, COMM, HYDR, LAB, TRSS, ENGC  (11 moves)
+Route cost: 11
+Expanded nodes      : 32
+Generated successors: 84
+Time (median)       : 0.305 ms
+Verification: PASSED (legal unsealed hatches only, goal test passed, core kept, cost = moves)
+
+Compartment listing (* on route, , expanded):
+* VAULT  Core Vault             CORE    -> BRDG, CREW
+* BRDG   Bridge                         -> OBSV, GALY, VAULT
+* OBSV   Observation Dome               -> COMM, BRDG
+* CREW   Crew Quarters                  -> GALY, MEDB, VAULT
+, GALY   Galley                         -> HUB, CREW, BRDG
+* MEDB   Medical Bay                    -> HUB, MAINT(sealed), CREW
+* HUB    Central Hub                    -> COMM, COOL(sealed), MAINT, MEDB, GALY
+* COMM   Comms Relay                    -> HYDR, HUB, OBSV
+* MAINT  Maintenance Bay        START   -> COOL, FUEL, MEDB(sealed), HUB
+, COOL   Coolant Plant                  -> CARG(sealed), FUEL, MAINT, HUB(sealed)
+* HYDR   Hydroponics                    -> LAB, CARG, COMM
+* LAB    Science Lab                    -> TRSS, HYDR
+, CARG   Cargo Hold                     -> TRSS, GIMB, COOL(sealed), HYDR
+, FUEL   Fuel Depot                     -> GIMB(sealed), MAINT, COOL
+* TRSS   Truss Walkway                  -> ENGC, CARG, LAB
+, GIMB   Gimbal Deck                    -> ENGC, FUEL(sealed), CARG
+* ENGC   Engine Control Room    ENGINE  -> GIMB, TRSS
+
+============================================================================
+ALGORITHM : DFS
+Vessel    : ISV Kestrel (17 compartments, 26 hatches, 4 sealed)
+Initial   : (MAINT,F)  drone in Maintenance Bay, core carried: False
+Goal      : drone in Engine Control Room (ENGC) AND core carried (T)
+Status    : SOLVED
+Route     : (MAINT,F) -> (HUB,F) -> (COMM,F) -> (OBSV,F) -> (BRDG,F) -> (GALY,F) -> (CREW,F) -> (VAULT,T) -> (BRDG,T) -> (OBSV,T) -> (COMM,T) -> (HYDR,T) -> (LAB,T) -> (TRSS,T) -> (ENGC,T)
+Hatches   : HUB, COMM, OBSV, BRDG, GALY, CREW, VAULT, BRDG, OBSV, COMM, HYDR, LAB, TRSS, ENGC  (14 moves)
+Route cost: 14
+Expanded nodes      : 23
+Generated successors: 60
+Time (median)       : 0.238 ms
+Verification: PASSED (legal unsealed hatches only, goal test passed, core kept, cost = moves)
+
+Compartment listing (* on route, , expanded):
+* VAULT  Core Vault             CORE    -> BRDG, CREW
+* BRDG   Bridge                         -> OBSV, GALY, VAULT
+* OBSV   Observation Dome               -> COMM, BRDG
+* CREW   Crew Quarters                  -> GALY, MEDB, VAULT
+* GALY   Galley                         -> HUB, CREW, BRDG
+, MEDB   Medical Bay                    -> HUB, MAINT(sealed), CREW
+* HUB    Central Hub                    -> COMM, COOL(sealed), MAINT, MEDB, GALY
+* COMM   Comms Relay                    -> HYDR, HUB, OBSV
+* MAINT  Maintenance Bay        START   -> COOL, FUEL, MEDB(sealed), HUB
+, COOL   Coolant Plant                  -> CARG(sealed), FUEL, MAINT, HUB(sealed)
+* HYDR   Hydroponics                    -> LAB, CARG, COMM
+* LAB    Science Lab                    -> TRSS, HYDR
+, CARG   Cargo Hold                     -> TRSS, GIMB, COOL(sealed), HYDR
+, FUEL   Fuel Depot                     -> GIMB(sealed), MAINT, COOL
+* TRSS   Truss Walkway                  -> ENGC, CARG, LAB
+, GIMB   Gimbal Deck                    -> ENGC, FUEL(sealed), CARG
+* ENGC   Engine Control Room    ENGINE  -> GIMB, TRSS
+
+============================================================================
+ALGORITHM : IDS
+Vessel    : ISV Kestrel (17 compartments, 26 hatches, 4 sealed)
+Initial   : (MAINT,F)  drone in Maintenance Bay, core carried: False
+Goal      : drone in Engine Control Room (ENGC) AND core carried (T)
+Status    : SOLVED
+Route     : (MAINT,F) -> (HUB,F) -> (MEDB,F) -> (CREW,F) -> (VAULT,T) -> (BRDG,T) -> (OBSV,T) -> (COMM,T) -> (HYDR,T) -> (LAB,T) -> (TRSS,T) -> (ENGC,T)
+Hatches   : HUB, MEDB, CREW, VAULT, BRDG, OBSV, COMM, HYDR, LAB, TRSS, ENGC  (11 moves)
+Route cost: 11
+Expanded nodes      : 292
+Generated successors: 766
+Time (median)       : 2.939 ms
+Verification: PASSED (legal unsealed hatches only, goal test passed, core kept, cost = moves)
+Iterations  : limit 0: CUTOFF (0 expanded); limit 1: CUTOFF (1 expanded); limit 2: CUTOFF (4 expanded); limit 3: CUTOFF (8 expanded); limit 4: CUTOFF (12 expanded); limit 5: CUTOFF (17 expanded); limit 6: CUTOFF (23 expanded); limit 7: CUTOFF (31 expanded); limit 8: CUTOFF (39 expanded); limit 9: CUTOFF (46 expanded); limit 10: CUTOFF (56 expanded); limit 11: SUCCESS (goal at depth 11) (55 expanded)
+
+Compartment listing (* on route, , expanded):
+* VAULT  Core Vault             CORE    -> BRDG, CREW
+* BRDG   Bridge                         -> OBSV, GALY, VAULT
+* OBSV   Observation Dome               -> COMM, BRDG
+* CREW   Crew Quarters                  -> GALY, MEDB, VAULT
+, GALY   Galley                         -> HUB, CREW, BRDG
+* MEDB   Medical Bay                    -> HUB, MAINT(sealed), CREW
+* HUB    Central Hub                    -> COMM, COOL(sealed), MAINT, MEDB, GALY
+* COMM   Comms Relay                    -> HYDR, HUB, OBSV
+* MAINT  Maintenance Bay        START   -> COOL, FUEL, MEDB(sealed), HUB
+, COOL   Coolant Plant                  -> CARG(sealed), FUEL, MAINT, HUB(sealed)
+* HYDR   Hydroponics                    -> LAB, CARG, COMM
+* LAB    Science Lab                    -> TRSS, HYDR
+, CARG   Cargo Hold                     -> TRSS, GIMB, COOL(sealed), HYDR
+, FUEL   Fuel Depot                     -> GIMB(sealed), MAINT, COOL
+* TRSS   Truss Walkway                  -> ENGC, CARG, LAB
+, GIMB   Gimbal Deck                    -> ENGC, FUEL(sealed), CARG
+* ENGC   Engine Control Room    ENGINE  -> GIMB, TRSS
+
+============================================================================
+ALGORITHM : A*
+Vessel    : ISV Kestrel (17 compartments, 26 hatches, 4 sealed)
+Initial   : (MAINT,F)  drone in Maintenance Bay, core carried: False
+Goal      : drone in Engine Control Room (ENGC) AND core carried (T)
+Status    : SOLVED
+Route     : (MAINT,F) -> (HUB,F) -> (MEDB,F) -> (CREW,F) -> (VAULT,T) -> (BRDG,T) -> (OBSV,T) -> (COMM,T) -> (HYDR,T) -> (LAB,T) -> (TRSS,T) -> (ENGC,T)
+Hatches   : HUB, MEDB, CREW, VAULT, BRDG, OBSV, COMM, HYDR, LAB, TRSS, ENGC  (11 moves)
+Route cost: 11
+Expanded nodes      : 19
+Generated successors: 53
+Time (median)       : 0.418 ms
+Verification: PASSED (legal unsealed hatches only, goal test passed, core kept, cost = moves)
+
+Compartment listing (* on route, , expanded):
+* VAULT  Core Vault             CORE    -> BRDG, CREW
+* BRDG   Bridge                         -> OBSV, GALY, VAULT
+* OBSV   Observation Dome               -> COMM, BRDG
+* CREW   Crew Quarters                  -> GALY, MEDB, VAULT
+, GALY   Galley                         -> HUB, CREW, BRDG
+* MEDB   Medical Bay                    -> HUB, MAINT(sealed), CREW
+* HUB    Central Hub                    -> COMM, COOL(sealed), MAINT, MEDB, GALY
+* COMM   Comms Relay                    -> HYDR, HUB, OBSV
+* MAINT  Maintenance Bay        START   -> COOL, FUEL, MEDB(sealed), HUB
+  COOL   Coolant Plant                  -> CARG(sealed), FUEL, MAINT, HUB(sealed)
+* HYDR   Hydroponics                    -> LAB, CARG, COMM
+* LAB    Science Lab                    -> TRSS, HYDR
+  CARG   Cargo Hold                     -> TRSS, GIMB, COOL(sealed), HYDR
+, FUEL   Fuel Depot                     -> GIMB(sealed), MAINT, COOL
+* TRSS   Truss Walkway                  -> ENGC, CARG, LAB
+  GIMB   Gimbal Deck                    -> ENGC, FUEL(sealed), CARG
+* ENGC   Engine Control Room    ENGINE  -> GIMB, TRSS
+
